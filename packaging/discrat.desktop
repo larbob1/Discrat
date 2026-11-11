@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Discrat
+GenericName=Discord Bot Studio
+Comment=Local-first Discord bot developer and manager
+Exec=Discrat
+Icon=discrat
+Categories=Development;IDE;
+Terminal=false
+StartupNotify=true

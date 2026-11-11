@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: qrc:; script-src 'self' qrc:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discrat Visual Editor</title>
+  <script src="blockly/blockly_compressed.js"></script>
+  <script src="blockly/en.js"></script>
+  <script src="blockly/blocks_compressed.js"></script>
+  <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #171a20; font-family: 'Segoe UI', 'Noto Sans', sans-serif; }
+    #blocklyArea { position: absolute; inset: 0; }
+    .blocklyToolboxDiv { background-color: #222a35 !important; border-right: 1px solid #3a4451; color: #e5eaf1 !important; }
+    .blocklyTreeRow { height: 34px !important; padding: 4px 8px !important; }
+    .blocklyTreeLabel { font-size: 13px !important; }
+    .blocklyFlyoutBackground { fill: #272e3a !important; }
+    .blocklyMainBackground { stroke: none !important; }
+    .blocklyScrollbarHandle { fill: #637187 !important; }
+    body.light { background: #f3f5f8; }
+    body.light .blocklyToolboxDiv { background-color: #edf1f7 !important; color: #26303d !important; border-right-color: #d4dce7; }
+    body.light .blocklyFlyoutBackground { fill: #e0e7f1 !important; }
+    #error { position: absolute; inset: 0; display: none; padding: 24px; background: #171a20; color: #f6aeb0; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div id="blocklyArea" aria-label="Visual programming workspace"></div>
+  <div id="error" role="alert"></div>
+  <script src="visual_editor.js"></script>
+</body>
+</html>
