@@ -1,84 +1,111 @@
-# Discrat Desktop v0.9.2 — Distribution Readiness Source
+<div align="center">
 
-Discrat is a **local-first Windows/Linux desktop application** for developing and managing Discord bots. The app is built with PySide6/Qt Widgets and an offline Blockly editor embedded in Qt WebEngine. Discrat **does not run a local web server or need an external browser**. Bot files, project metadata and editor settings stay on your computer. Discord connections and Python dependency installations still require internet access.
+<img src="discrat/assets/discrat.png" alt="Discrat logo" width="100" />
 
-**Release status:** v0.9.2 packages the verified v0.9.1 UI polish and corrects the release-builder paths. The v0.9.1 Linux UI checklist passed 8/8; compiled binary, Windows GUI, and AppImage validation are still pending. This is not yet v1.0.0.
+# Discrat
 
-## What's new in v0.9.2
+### Build Discord bots your way.
 
-- **Fixes a release-blocking PyInstaller specification path:** the prior `.spec` file resolved the application entrypoint and Blockly assets under `packaging/` instead of at the repository root. The specification now resolves the correct location.
-- **Build preflight:** `python scripts/build_release.py --check` verifies the required entrypoint and local Blockly resources without installing PyInstaller or creating a binary.
-- **GUI smoke-check command:** `python -m discrat --smoke-gui` opens the embedded Qt WebEngine and waits for the real local Blockly/Qt WebChannel handshake. It returns success or failure and closes itself. This command is intended for CI and testing packaged builds, not for regular users.
-- **Windows/Linux CI smoke test:** both build jobs now run the GUI smoke check against the frozen executable, using Xvfb for Linux.
-- **Tests:** new headless contract tests exercise the real `.spec` file with fake PyInstaller classes and validate its source/asset paths, build preflight, and CI contract.
+A local-first desktop workspace for creating, editing, running, and managing Discord bots — with both visual blocks and Python.
 
-**Status:** v0.9.1 desktop polish passed the user's 8/8 Linux acceptance checklist. v0.9.2 passed **160 Python tests** (8 Qt tests skipped in the headless authoring environment). **Packaged Windows and Linux binaries have not been produced or tested in this environment.** This release is a source-only candidate, not yet a signed installer or a certified stable v1.0.0 release.
+[![Version](https://img.shields.io/badge/version-0.9.2-blue)](https://github.com/larbob1/Discrat)
+![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-555)
+![Python](https://img.shields.io/badge/Python-3.12%E2%80%933.14-3776AB?logo=python&logoColor=white)
+![Status](https://img.shields.io/badge/status-pre--release-orange)
 
-### Test packaging locally
+**[Features](#features) · [Getting started](#getting-started) · [Development](#development) · [Project status](#project-status)**
+
+</div>
+
+---
+
+## What is Discrat?
+
+Discrat brings the pieces of Discord bot development into one desktop app. Create a bot project, build behavior with Blockly, edit Python directly, configure its runtime, and watch its output — without juggling multiple tools.
+
+It's designed for people learning how bots work and for developers who prefer working directly with code.
+
+**Local-first by design:** Discrat runs as a native desktop application using PySide6 and Qt WebEngine. The Blockly editor is bundled for offline use; there's no local web server or external browser required. Your projects and app settings stay on your machine. Connecting a bot to Discord or installing Python packages still requires internet access.
+
+## Features
+
+| | Feature | What it does |
+|---|---|---|
+| 🧩 | **Visual bot builder** | Create bot behavior with drag-and-drop Blockly blocks and generate Python code. |
+| 🐍 | **Python editor** | Work with source files, tabs, syntax checking, and formatting. |
+| ▶️ | **Bot manager** | Start, stop, and restart local bots; inspect their console output. |
+| 📁 | **Project manager** | Create, rename, duplicate, back up, recover, and organize projects. |
+| 🧱 | **Custom block library** | Create and reuse custom visual blocks. |
+| 📥 | **Import existing bots** | Bring in existing Python bot folders or ZIP archives. |
+| 🛠️ | **Project health tools** | Check project setup and common configuration problems. |
+| 🎚️ | **Experience modes** | Switch between Beginner, Intermediate, and Advanced interfaces. |
+| 🎨 | **Desktop workspace** | Themes, collapsible navigation, shortcuts, and saved panel layouts. |
+
+### Visual and code workflows
+
+Discrat supports both visual editing and handwritten Python. Generated visual code is written to a separate `visual_bot.py` file to avoid overwriting manually maintained source code.
+
+### Local bot execution
+
+Each bot can use its own Python virtual environment and dependencies. Discrat manages bot processes locally; **bots do not keep running after Discrat closes** unless you arrange separate hosting.
+
+## Screenshots
+
+Screenshots are coming soon. Planned previews include the dashboard, visual editor, Python editor, and bot manager.
+
+<!-- Add real screenshots to docs/screenshots/ and replace this section with image links. -->
+
+## Getting started
+
+### Requirements
+
+- **Linux or Windows** with a graphical desktop environment
+- **Python 3.12, 3.13, or 3.14** for creating new bot environments
+- Internet access to install dependencies and connect bots to Discord
+
+> **Pre-release note:** Discrat v0.9.2 is under active development. Compiled desktop packages are not yet signed installers, and Windows packaged builds still need real-machine validation.
+
+### Linux — run from source
+
+Clone the repository and open its folder:
 
 ```bash
-python scripts/build_release.py --check
-python -m discrat --self-check
-python -m discrat --smoke-gui
-python -m pytest -q
-```
-
-The `--smoke-gui` command requires a graphical session or Xvfb on Linux, and installed PySide6. To test a built Linux desktop binary, use `./dist/Discrat/Discrat --smoke-gui`. On Windows, use `dist\Discrat\Discrat.exe --smoke-gui`. Check the **exit code** as windowed Windows applications may not show console output. Actual packaged Blockly and browser functionality still require a manual check.
-
-## What's new in v0.9.1
-
-- **Cleaner project page:** project actions are now grouped into Open Project, Show Folder, and a **Manage ▾** menu for rename, duplicate, settings, backups, removal, and trash. Editor/navigation shortcuts appear in a two-column grid instead of a crowded row.
-- **Collapsible sidebar:** use the top-left **☰** button or **Ctrl+B**. When collapsed, the icons remain visible with explanatory tooltips.
-- **Keyboard navigation:** **Alt+1** through **Alt+7** open Dashboard, Projects, Python Editor, Bot Manager, Visual Editor, Block Library, and Settings respectively (hidden experience-level pages remain inaccessible through these shortcuts).
-- **Layout persistence:** the main window and panel splitters (Projects, Python Editor, Bot Manager, Visual Editor) remember their sizes after a normal application exit. The sidebar state persists too.
-- **Settings on smaller displays:** Settings is scrollable and includes **Reset workspace layout**.
-- **Accessibility and theme details:** improved keyboard focus styling, contextual menu styling and navigation accessibility names.
-- **Import guidance:** documentation now refers to the configurable token-variable alias, not only `DISCORD_TOKEN`.
-- **Packaging hygiene:** Linux and Windows release packaging derive their version from `discrat/__init__.py` rather than reusing a hardcoded old version string. Archive hashing streams the file instead of loading it into memory.
-
-No project schema migration, new bot dependencies, or changes to existing runtime/token storage are needed.
-
-## What's new in v0.9.0
-
-- **Windows/Linux distributable build system:** A PyInstaller onedir specification, Windows ZIP/Linux tarball release script, optional Linux AppImage assembly script, and SHA-256 checksums.
-- **Windows + Linux CI blueprint:** `.github/workflows/build.yml` runs tests and produces bundles on both operating systems when this project is pushed to a GitHub repository with Actions enabled. These CI workflows are provided but **have not been executed yet**.
-- **Packaged-app runtime fix:** A compiled Discrat binary isn't a Python interpreter. Discrat now discovers a genuine installed Python 3.12, 3.13, or 3.14 for new project virtual environments, or lets users select one in **Settings → Bot Python Runtime**. If none is found, the UI still opens and existing virtual environments can still start.
-- **Installation self-check:** `python -m discrat --self-check` and bundled `Discrat --self-check` validate required offline Blockly files and Qt importability. `--version` is also available.
-- **Desktop icon and app metadata:** Basic branded icon resources, Linux `.desktop` entry, and embedded Windows icon.
-- **No project format migration:** Existing v0.8.0 projects, imported Python bots, block libraries, settings, and environment configurations remain compatible.
-
-### Important remaining packaging limitation
-
-**The packaged desktop UI is standalone, but creating new bot environments currently requires an installed Python runtime.** It does **not** yet bundle a full separate Python distribution for bots. Until that is addressed for v1.0.0, install Python 3.12–3.14 yourself (if not already installed) and configure it in Settings. Once a bot has a project `.venv`, the normal start/stop/restart controls use that project interpreter.
-
-## Run the source on Linux
-
-1. Extract the source ZIP into a new folder, leaving your v0.8.0 installation untouched.
-2. Open a terminal inside `discrat-v0.9.2` and run:
-
-```bash
+git clone https://github.com/larbob1/Discrat.git
+cd Discrat
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m discrat
 ```
 
-3. In **Settings**, check the Bot Python Runtime status. If auto-detection fails, use **Browse…** to select a supported `python3` executable.
+If the repository is private, cloning requires GitHub access. On Arch-based distributions, Python virtual environments are typically available with the standard Python installation. Other distributions may require an additional `venv` package.
 
-On Debian/Ubuntu, the system Python may need the matching `python3-venv` package. On Arch/CachyOS, Python's venv tools are typically included. Qt WebEngine requires compatible desktop libraries and X11, XWayland, or Wayland support.
+### Windows — run from source
 
-## Run the source on Windows
-
-Open PowerShell in the extracted `discrat-v0.9.2` folder:
+In PowerShell:
 
 ```powershell
+git clone https://github.com/larbob1/Discrat.git
+cd Discrat
 py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe -m discrat
 ```
 
-If Python 3.12 isn't installed, substitute an installed Python 3.13 or 3.14. Existing projects are stored outside the source folder, so replacing the source ZIP doesn't delete them.
+Use `-3.13` or `-3.14` if that's the supported Python version installed on your computer.
 
-## Developer tests
+### First launch
+
+1. Open **Settings** and confirm that Discrat detects a supported **Bot Python Runtime**.
+2. Create a project, or import an existing Python bot.
+3. Use the **Visual Editor** or **Python Editor** to build your bot.
+4. Configure the bot's required environment variables and token in the app.
+5. Install the bot's dependencies, then start it from **Bot Manager**.
+
+**Security:** Never commit a Discord bot token, `.env` file, or other credentials to a repository. Importing third-party bot code and installing its dependencies should only be done when you trust the source.
+
+## Development
+
+Install development dependencies in an activated virtual environment, then run:
 
 ```bash
 python -m pip install -r requirements-dev.txt
@@ -87,13 +114,17 @@ python -m discrat --version
 python -m discrat --self-check
 ```
 
-The automated tests include **real Blockly serializer contract tests** through Node.js when installed (Node.js is *not* required to run Discrat). Qt GUI tests run when PySide6 and pytest-qt are installed. On a headless Linux CI runner, run GUI tests inside `xvfb-run`.
+To check the embedded visual editor in a graphical session:
 
-**Verification in this environment:** 160 Python tests passed, 8 Qt-dependent test modules skipped; existing Blockly contract checks passed through the Python test suite. Source syntax validation passed. This environment does not have PySide6 or PyInstaller, so Windows/Linux compiled bundles were not built or visually launched here.
+```bash
+python -m discrat --smoke-gui
+```
 
-## Produce distributable desktop bundles
+Some Blockly contract tests use Node.js when available. Linux GUI tests may require Xvfb in headless environments.
 
-**Build on the operating system you are targeting.** PyInstaller does not cross-compile Windows apps on Linux or vice versa.
+### Building desktop bundles
+
+Build on the operating system you want to target; PyInstaller does not cross-compile between Linux and Windows.
 
 ```bash
 python -m pip install -r requirements-build.txt
@@ -101,41 +132,43 @@ python scripts/build_release.py --check
 python scripts/build_release.py
 ```
 
-The script creates:
+The release script produces a Linux `.tar.gz` or Windows `.zip` under `release/`, plus checksums. These are portable application bundles, **not signed installers**. An optional Linux AppImage build script is available at `scripts/build_linux_appimage.sh`.
 
-- Linux: `release/Discrat-v0.9.2-linux-x86_64.tar.gz` (contains executable and Qt/WebEngine resources)
-- Windows: `release/Discrat-v0.9.2-windows-x64.zip` (contains `Discrat.exe` and bundled Qt/WebEngine resources)
-- `release/SHA256SUMS.txt` for integrity checks.
+GitHub Actions configuration is provided in `.github/workflows/build.yml` for automated checks and platform builds.
 
-**Linux users:** After unpacking the `.tar.gz`, launch `Discrat/Discrat`. This is an onedir application, not yet a native distro package. You may optionally run `scripts/build_linux_appimage.sh` on Linux **after** building, provided `appimagetool` is installed. The generated AppImage must be tested on actual Linux desktops; its behavior can depend on host libraries (including glibc and graphics stacks). AppImage is not automatically produced by the primary build script.
+## Project status
 
-**Windows users:** After unpacking the ZIP, launch `Discrat/Discrat.exe`. The ZIP is **not a signed installer**. Windows SmartScreen may warn about an unsigned development binary. Only run it if you trust the build source.
+**Current version: v0.9.2 — pre-1.0 development release**
 
-**GitHub CI:** Push the project to a repository and use Actions → *Discrat desktop release checks* → Run workflow. The provided workflow installs dependencies, runs tests, builds both OS bundles independently, checks bundled resources and publishes artifacts. CI files do not upload or modify local bot projects.
+The Linux source application and major editing workflows have been tested. Linux packaged GUI smoke testing has also been performed. Windows packaged GUI validation, clean-install checks, and release hardening remain on the roadmap.
 
-### Known release blockers before v1.0.0
+Before v1.0.0, priorities include:
 
-- Verify the frozen Qt WebEngine editor on Windows and Linux (X11 and Wayland/XWayland).
-- Verify that both CI bundle jobs complete and that the resulting executables start with a clean user profile.
-- Resolve the new-bot Python runtime provisioning requirement for users without Python installed; retain the project-isolated environments.
-- Run clean-install, permissions, token-storage, project import/backup/recovery and multi-bot stress acceptance tests on both operating systems.
-- Finish installer/package signing or publishing strategy and documentation; do not label an untested build "stable".
+- Validating Windows and Linux bundles on clean systems
+- Improving first-run Python runtime setup
+- Testing import, backup, recovery, and credentials handling end to end
+- Finalizing distribution and installation documentation
 
-## Suggested v0.9.0 acceptance testing on Linux
+See [CHANGELOG.md](CHANGELOG.md) for version history and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for release validation tasks.
 
-1. Launch the new source and confirm all existing projects are present.
-2. Confirm the Settings → **Bot Python Runtime** status shows a valid interpreter.
-3. In a disposable bot, create a new Python environment and install its requirements.
-4. Open an imported bot and start/stop/restart it; confirm the token/GUILD_ID configuration remains intact.
-5. Open the Blockly visual editor and verify existing custom block libraries.
-6. Run Project Health, live console search and visual code generation.
-7. Run `--version`, `--self-check`, and the Python regression tests.
-8. If packaging dependencies are installed, build the native Linux bundle and try launching it after extracting it in a different directory.
+## Privacy and storage
 
-Previous behavior remains: import existing Python folders or ZIPs (the importer excludes `.env` and `.venv`), manage bots through independent processes, use Python and visual editors, and change between Beginner/Intermediate/Advanced modes without deleting code. Imported bot code and dependency installations should only be run when trusted.
+Discrat keeps project files and application data locally. It uses SQLite for app/project metadata and non-secret configuration. Bot credentials use native credential storage where available, with session-only fallback behavior. Imported projects do not automatically bring in `.env` files or virtual environments.
 
-## Application scope
+Discrat is **not** a cloud bot-hosting service. It does not require a Discrat account to use the local desktop editor.
 
-Discrat stores new project files on disk and uses SQLite for app/project indexing and non-secret environment values. Discord bot tokens use supported native credential storage when available or session-only memory fallback. Project backups don't include private `.env` files or bot `.venv`s. Blockly visual code generates a protected `visual_bot.py` rather than overwriting handwritten Python. Multi-workspace Blockly cog generation, always-on operation after exiting the program, and legacy Discrat 1.x migration are outside this release.
+## Third-party software
 
-See `CHANGELOG.md` and `THIRD_PARTY_NOTICES.md` for licensing and full release notes.
+Discrat uses [PySide6 / Qt](https://www.qt.io/) and [Blockly](https://developers.google.com/blockly). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the bundled Blockly license for attribution and license information.
+
+## License
+
+A project-wide license has **not yet been selected**. Until a license is added, the repository's source code should not be assumed to be licensed for redistribution or modification. Third-party components retain their respective licenses.
+
+---
+
+<div align="center">
+
+**Discrat — from first block to running bot.**
+
+</div>
